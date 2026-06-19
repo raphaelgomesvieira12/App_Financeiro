@@ -1,19 +1,24 @@
-workflows:
+﻿workflows:
   ios-workflow:
-    name: iOS Build
+    name: iOS Build Unsigned IPA
 
     environment:
       flutter: stable
+      xcode: latest
+      cocoapods: default
 
     scripts:
       - flutter pub get
       - flutter build ios --release --no-codesign
+      - mkdir -p build/ios/ipa/Payload
+      - cp -R build/ios/iphoneos/Runner.app build/ios/ipa/Payload/Runner.app
+      - cd build/ios/ipa && zip -r AppFinanceiro_unsigned.ipa Payload
 
     artifacts:
-      - build/ios/iphoneos/*.app
+      - build/ios/ipa/AppFinanceiro_unsigned.ipa
 
   android-workflow:
-    name: Android Build
+    name: Build Android
 
     environment:
       flutter: stable
@@ -26,7 +31,7 @@ workflows:
       - build/app/outputs/flutter-apk/*.apk
 
   web-workflow:
-    name: Web Build
+    name: Construção Web
 
     environment:
       flutter: stable
